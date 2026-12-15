@@ -94,6 +94,15 @@
       </div>
     </section>
 
+    <!-- CLIENT TICKER: logos load from /logos/<file>; if a file is missing, the name shows as text.
+         Edit the list in the CLIENTS array near the bottom of this file. -->
+    <section class="ticker-section" aria-labelledby="clients-heading">
+      <p id="clients-heading" class="ticker-label">Organizations I've delivered for</p>
+      <div class="ticker" id="client-ticker">
+        <ul class="ticker-track" id="client-track"></ul>
+      </div>
+    </section>
+
     <!-- APPROACH -->
     <section id="approach" class="section container">
       <p class="eyebrow">How I work</p>
@@ -261,5 +270,80 @@
   </footer>
 
   <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  <script>
+    // Client ticker. Add a logo by saving it as logos/<file> (SVG or transparent PNG).
+    const CLIENTS = [
+      ["Accenture", "accenture.svg"],
+      ["Arthur J. Gallagher", "gallagher.svg"],
+      ["Autodesk", "autodesk.svg"],
+      ["Bain & Company (NPS Prism)", "nps-prism.svg"],
+      ["Chick-fil-A", "chick-fil-a.svg"],
+      ["Cingular Wireless", "cingular.svg"],
+      ["Centers for Medicare & Medicaid Services", "cmcs.svg"],
+      ["ComEd", "comed.png"],
+      ["Delta Dental", "delta-dental.svg"],
+      ["Deutsche Bank", "deutsche-bank.svg"],
+      ["Do it Best", "do-it-best.svg"],
+      ["DXC Technology", "dxc.svg"],
+      ["EY", "ey.svg"],
+      ["FDA", "fda.svg"],
+      ["FDIC", "fdic.svg"],
+      ["Flexco", "flexco.png"],
+      ["HealthSouth", "healthsouth.png"],
+      ["IBM", "ibm.svg"],
+      ["Incapital", "incapital.png"],
+      ["Inspire Brands", "inspire-brands.png"],
+      ["Leapfrog Online", "leapfrog-online.png"],
+      ["Louisiana State University", "lsu.svg"],
+      ["McDonald's", "mcdonalds.svg"],
+      ["Neustar", "neustar.svg"],
+      ["Q-Centrix", "q-centrix.png"],
+      ["Quest Diagnostics", "quest-diagnostics.png"],
+      ["Shale-Inland", "shale-inland.png"],
+      ["UnitedHealth Group", "unitedhealth-group.svg"],
+      ["Walmart", "walmart.svg"]
+    ];
+
+    (function buildTicker() {
+      const track = document.getElementById('client-track');
+      const makeItem = ([name, file], hidden) => {
+        const li = document.createElement('li');
+        li.className = 'ticker-item';
+        if (hidden) li.setAttribute('aria-hidden', 'true');
+        const img = new Image();
+        img.alt = hidden ? '' : name;
+        img.onload = () => {
+          // Give every logo about the same visual area, so wide wordmarks and
+          // square icons look equally prominent.
+          const ratio = img.naturalWidth / img.naturalHeight || 1;
+          const area = (window.innerWidth < 860 ? 0.65 : 1) * 4400;
+          let h = Math.min(Math.sqrt(area / ratio), 52), w = h * ratio;
+          if (w > 190) { w = 190; h = w / ratio; }
+          img.style.width = Math.round(w) + 'px';
+          img.style.height = Math.round(h) + 'px';
+        };
+        img.onerror = () => {               // no logo file yet: show the name instead
+          const span = document.createElement('span');
+          span.className = 'ticker-name';
+          span.textContent = name;
+          img.replaceWith(span);
+        };
+        img.src = 'logos/' + file;
+        li.appendChild(img);
+        return li;
+      };
+      // Shuffle into a new random order on every page load (Fisher–Yates).
+      const order = CLIENTS.slice();
+      for (let i = order.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [order[i], order[j]] = [order[j], order[i]];
+      }
+      // Two identical copies of the shuffled list make the loop seamless
+      // (the track slides exactly one copy's width).
+      order.forEach(c => track.appendChild(makeItem(c, false)));
+      order.forEach(c => track.appendChild(makeItem(c, true)));
+      track.style.setProperty('--duration', (CLIENTS.length * 3) + 's');
+    })();
+  </script>
 </body>
 </html>

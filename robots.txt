@@ -1,0 +1,16 @@
+# dennisdonald.com
+# Search engines may crawl the home page and the files it needs to display
+# correctly (styles, icon, headshot, share image). Everything else, including
+# the logos folder and the résumé PDF, is off limits.
+
+User-agent: *
+Allow: /$
+Allow: /?
+Allow: /index.html
+Allow: /styles.css
+Allow: /favicon.svg
+Allow: /headshot.jpg
+Allow: /og-image.jpg
+Disallow: /
+
+Sitemap: https://dennisdonald.com/sitemap.xml

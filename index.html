@@ -66,7 +66,7 @@
     <!-- HERO -->
     <section class="hero container">
       <div class="hero-text">
-        <p class="eyebrow">Senior Program Manager &middot; Technical Delivery &middot; AI Fluency</p>
+        <p class="eyebrow">Senior Program Manager &middot; Technical Delivery &middot; AI Enablement</p>
         <h1>I deliver complex enterprise programs, and I use AI to help teams get there faster.</h1>
         <p class="lead">
           For 20 years I've led technical delivery for enterprise customers at Qualtrics, West Monroe, and Deloitte,
@@ -94,11 +94,11 @@
       </div>
     </section>
 
-    <!-- Organizations -->
-    <section class="ticker-section" aria-labelledby="clients-heading">
-      <p id="clients-heading" class="ticker-label">Organizations I've delivered for</p>
-      <div class="ticker" id="client-ticker">
-        <ul class="ticker-track" id="client-track"></ul>
+    <!-- INDUSTRY TICKER: edit the INDUSTRIES list near the bottom of this file -->
+    <section class="ticker-section" aria-labelledby="industries-heading">
+      <p id="industries-heading" class="ticker-label">Industries I've delivered for</p>
+      <div class="ticker">
+        <ul class="ticker-track" id="industry-track"></ul>
       </div>
     </section>
 
@@ -120,7 +120,7 @@
         <article class="card">
           <div class="card-num">03</div>
           <h3>Teams that grow</h3>
-          <p>I've managed global delivery pods, subcontractors, coached direct reports through eight promotions, and won two awards for mentorship. Waterfall or Agile, I fit the method to the project in order to maximize business value.</p>
+          <p>I've managed global delivery pods and subcontractors, coached direct reports through eight promotions, and won two awards for mentorship. Waterfall or Agile, I fit the method to the project in order to maximize business value.</p>
         </article>
       </div>
     </section>
@@ -135,7 +135,7 @@
             <div class="tl-meta">2019 – 2026</div>
             <div class="tl-body">
               <h3>Senior Engagement Manager <span>· Qualtrics</span></h3>
-              <p>Owned a $5M annual delivery budget across enterprise SaaS accounts worth $27M ARR / $85M TCV, covering planning, roadmap, staffing, QA, governance, risk, and executive communication. Accountable to technical architecture and ensuring complaince.</p>
+              <p>Owned a $5M annual delivery budget across enterprise SaaS accounts worth $27M ARR / $85M TCV, covering planning, roadmap, staffing, QA, governance, risk, and executive communication. Accountable for technical architecture and compliance.</p>
               <ul>
                 <li>Led the time-tracking workstream of the "Path to Profits" project; year-one team margin rose 10%.</li>
                 <li>Built AI accelerators for customer research, meeting notes, prep, frameworks, and troubleshooting.</li>
@@ -186,8 +186,8 @@
           <p class="case-tag">Case study · Technology</p>
           <h3>From escalation to a $6M expansion</h3>
           <p><strong>Challenge:</strong> A $9M ARR customer and employee experience program for a global tech company was escalated due to quality issues, with executives watching.</p>
-          <p><strong>What I did:</strong> Reshaped staffing across four global pods (29 consultants), rolled out QA across every pod, and prepared the Qualtrics CEO for three executive meetings. Once stablized, I charted a roadmap to modernize the program with AI capabilities that helped close an early etension worth $6M.</p>
-          <p class="case-result">Result: zero external defects, an early extension, and five AI features in that increased engagement and insights.</p>
+          <p><strong>What I did:</strong> Reshaped staffing across four global pods (29 consultants), rolled out QA across every pod, and prepared the Qualtrics CEO for three executive meetings. Once stabilized, I charted a roadmap to modernize the program with AI capabilities that helped close an early extension worth $6M.</p>
+          <p class="case-result">Result: zero external defects, an early extension, and five AI features that increased engagement and insights.</p>
         </article>
         <article class="case">
           <p class="case-tag">Case study · Healthcare</p>
@@ -199,9 +199,9 @@
         <article class="case">
           <p class="case-tag">Case study · Digital Marketing</p>
           <h3>Database Upgrade to Platform Innovation</h3>
-          <p><strong>Challenge:</strong> Agency's technology was reaching end-of-support and wanted to upgrade to ensure support.</p>
-          <p><strong>What I did:</strong> Led the upgrade, but identified an opportunity to completely redesign the platform from the ground up. Aligned the client to a platform that was more resiliant and responsive.</p>
-          <p class="case-result">Result: Client insourced ongoing support and management, increased relability, and enabled hourly data refreshes instead of daily - reducing cost per conversion (CPC).</p>
+          <p><strong>Challenge:</strong> An agency's technology was reaching end of support, and they needed an upgrade to stay supported.</p>
+          <p><strong>What I did:</strong> Led the upgrade, but identified an opportunity to completely redesign the platform from the ground up. Aligned the client to a platform that was more resilient and responsive.</p>
+          <p class="case-result">Result: Client insourced ongoing support and management, increased reliability, and enabled hourly data refreshes instead of daily - reducing cost per conversion.</p>
         </article>
       </div>
     </section>
@@ -210,7 +210,7 @@
     <section class="quote-band">
       <blockquote class="container">
         <!-- EDIT: make sure this sounds like you -->
-        &ldquo;AI won't replace good program managers. It frees them up see, and capitalize on, opportunies that change the business for good.&rdquo;
+        &ldquo;AI won't replace good program managers. It frees them up to see, and capitalize on, opportunities that change the business for good.&rdquo;
       </blockquote>
     </section>
 
@@ -270,78 +270,43 @@
 
   <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
   <script>
-    // Client ticker. Add a logo by saving it as logos/<file> (SVG or transparent PNG).
-    const CLIENTS = [
-      ["Accenture", "accenture.svg"],
-      ["Arthur J. Gallagher", "gallagher.svg"],
-      ["Autodesk", "autodesk.svg"],
-      ["Bain & Company (NPS Prism)", "nps-prism.svg"],
-      ["Chick-fil-A", "chick-fil-a.svg"],
-      ["Cingular Wireless", "cingular.svg"],
-      ["Centers for Medicare & Medicaid Services", "cmcs.svg"],
-      ["ComEd", "comed.png"],
-      ["Delta Dental", "delta-dental.svg"],
-      ["Deutsche Bank", "deutsche-bank.svg"],
-      ["Do it Best", "do-it-best.svg"],
-      ["DXC Technology", "dxc.svg"],
-      ["EY", "ey.svg"],
-      ["FDA", "fda.svg"],
-      ["FDIC", "fdic.svg"],
-      ["Flexco", "flexco.png"],
-      ["HealthSouth", "healthsouth.png"],
-      ["IBM", "ibm.svg"],
-      ["Incapital", "incapital.png"],
-      ["Inspire Brands", "inspire-brands.png"],
-      ["Leapfrog Online", "leapfrog-online.png"],
-      ["Louisiana State University", "lsu.svg"],
-      ["McDonald's", "mcdonalds.svg"],
-      ["Neustar", "neustar.svg"],
-      ["Q-Centrix", "q-centrix.png"],
-      ["Quest Diagnostics", "quest-diagnostics.png"],
-      ["Shale-Inland", "shale-inland.png"],
-      ["UnitedHealth Group", "unitedhealth-group.svg"],
-      ["Walmart", "walmart.svg"]
+    // Industry ticker. Add or remove a line to change the list (keep the comma after each one).
+    const INDUSTRIES = [
+      "Professional Services",
+      "Insurance",
+      "Technology",
+      "Quick Service Restaurants",
+      "Telecommunications",
+      "Federal Government",
+      "Energy & Utility",
+      "Retail Banking",
+      "Retail",
+      "Manufacturing",
+      "Investment Banking",
+      "Digital Marketing",
+      "State Government",
+      "Healthcare",
     ];
 
     (function buildTicker() {
-      const track = document.getElementById('client-track');
-      const makeItem = ([name, file], hidden) => {
+      const track = document.getElementById('industry-track');
+      const addItem = (name, isCopy) => {
         const li = document.createElement('li');
         li.className = 'ticker-item';
-        if (hidden) li.setAttribute('aria-hidden', 'true');
-        const img = new Image();
-        img.alt = hidden ? '' : name;
-        img.onload = () => {
-          // Give every logo about the same visual area, so wide wordmarks and
-          // square icons look equally prominent.
-          const ratio = img.naturalWidth / img.naturalHeight || 1;
-          const area = (window.innerWidth < 860 ? 0.65 : 1) * 4400;
-          let h = Math.min(Math.sqrt(area / ratio), 52), w = h * ratio;
-          if (w > 190) { w = 190; h = w / ratio; }
-          img.style.width = Math.round(w) + 'px';
-          img.style.height = Math.round(h) + 'px';
-        };
-        img.onerror = () => {               // no logo file yet: show the name instead
-          const span = document.createElement('span');
-          span.className = 'ticker-name';
-          span.textContent = name;
-          img.replaceWith(span);
-        };
-        img.src = 'logos/' + file;
-        li.appendChild(img);
-        return li;
+        li.textContent = name;
+        if (isCopy) li.setAttribute('aria-hidden', 'true');   // screen readers hear each name once
+        track.appendChild(li);
       };
       // Shuffle into a new random order on every page load (Fisher–Yates).
-      const order = CLIENTS.slice();
+      const order = INDUSTRIES.slice();
       for (let i = order.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [order[i], order[j]] = [order[j], order[i]];
       }
-      // Two identical copies of the shuffled list make the loop seamless
-      // (the track slides exactly one copy's width).
-      order.forEach(c => track.appendChild(makeItem(c, false)));
-      order.forEach(c => track.appendChild(makeItem(c, true)));
-      track.style.setProperty('--duration', (CLIENTS.length * 3) + 's');
+      // Two identical copies make the loop seamless (the track slides exactly one copy's width).
+      order.forEach(name => addItem(name, false));
+      order.forEach(name => addItem(name, true));
+      track.style.setProperty('--duration', (order.length * 3) + 's');
     })();
   </script>
 </body>

@@ -1,7 +1,7 @@
 # dennisdonald.com
 # Search engines may crawl the home page and the files it needs to display
 # correctly (styles, icon, headshot, share image). Everything else, including
-# the logos folder and the résumé PDF, is off limits.
+# the résumé PDF, is off limits.
 
 User-agent: *
 Allow: /$
